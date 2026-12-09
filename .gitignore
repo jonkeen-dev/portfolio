@@ -52,4 +52,5 @@ next-env.d.ts
 CLAUDE.md
 AGENTS.md
 docs/*.md
+!docs/ARCHITECTURE.md
 
