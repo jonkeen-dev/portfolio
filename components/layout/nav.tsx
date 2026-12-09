@@ -87,6 +87,7 @@ export default function Nav() {
               className="border-border-subtle bg-surface/80 text-foreground hover:border-border-hover hover:text-accent-bright focus-visible:ring-accent-bright/60 hidden rounded-md border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none sm:inline-flex"
             >
               Resume
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
 
             <button
@@ -137,7 +138,8 @@ export default function Nav() {
             rel="noopener noreferrer"
             className="text-foreground-secondary hover:text-accent-bright focus-visible:ring-accent-bright/60 rounded px-2 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
-            Resume ↗
+            Resume ↗<span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </nav>
       </div>

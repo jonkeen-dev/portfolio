@@ -48,6 +48,7 @@ export default function ProjectBrief({ project }: { project: Project }) {
             >
               Visit live
               <ExternalLink aria-hidden="true" className="h-4 w-4" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
 

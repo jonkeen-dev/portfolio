@@ -125,6 +125,7 @@ export default function AboutPage() {
             className="text-accent-bright underline-offset-4 hover:underline"
           >
             resume
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           .
         </p>

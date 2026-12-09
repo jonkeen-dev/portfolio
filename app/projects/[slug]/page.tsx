@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-  if (!project) return {};
+  if (!project) notFound();
 
   const ogImage = {
     url: `/projects/${project.slug}/opengraph-image`,

@@ -65,6 +65,7 @@ export default function ProjectCard({ project, headingLevel = "h2" }: ProjectCar
             >
               Live
               <ExternalLink aria-hidden="true" className="h-3 w-3" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
 

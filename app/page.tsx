@@ -95,6 +95,7 @@ export default function Home() {
             >
               Resume
               <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>
