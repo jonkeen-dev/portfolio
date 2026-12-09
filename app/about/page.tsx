@@ -8,12 +8,12 @@ import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL, SITE_DESCRIPTION } from "@
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About Jon Keen — ${SITE_DESCRIPTION}`,
+  description: `About Jon Keen. ${SITE_DESCRIPTION}`,
   alternates: { canonical: "/about" },
 };
 
 const milestones = [
-  "18 years in retail operations—from stock and fresh produce to Produce Manager, Food Service Manager, and Lead Assistant Store Manager",
+  "18 years in retail operations, from stock and fresh produce to Produce Manager, Food Service Manager, and Lead Assistant Store Manager",
   "2 years as an Enterprise IT Business Analyst & Scrum Master bridging business needs, vendor teams, QA, and automated test-plan tooling",
   "Now building web and desktop software with TypeScript, Next.js, SQL, and C#/.NET while finishing my B.S. in Software Engineering at WGU",
 ] as const;
@@ -53,7 +53,7 @@ export default function AboutPage() {
           I&apos;m a husband and dad working full-time as an Enterprise IT Business Analyst and
           Scrum Master while studying Software Engineering full-time at Western Governors
           University. Outside of work, school, and family time, I build web apps and C#/.NET
-          projects—sweating the UI details so the end result feels clean, intentional, and worth
+          projects, sweating the UI details so the end result feels clean, intentional, and worth
           using.
         </p>
       </section>
@@ -63,7 +63,7 @@ export default function AboutPage() {
           Background
         </h2>
         <p className="prose-body mt-3">
-          I spent 18 years in retail operations—starting on the floor, stepping into fresh produce
+          I spent 18 years in retail operations, starting on the floor, stepping into fresh produce
           as a Produce Manager, completing a year-long Store Manager training rotation, leading a
           large food-service operation, and serving as Lead Assistant Store Manager. From there I
           moved into corporate IT as a Business Analyst, translating business goals into clear
@@ -73,7 +73,7 @@ export default function AboutPage() {
         <p className="prose-body mt-3">
           The through-line has always been curiosity: I want to understand how a system actually
           works before trying to improve it. Moving into software engineering was the natural next
-          step—going from explaining what teams need to building those tools myself.
+          step: going from explaining what teams need to building those tools myself.
         </p>
 
         <ol className="border-border-subtle mt-8 space-y-6 border-l pl-6">

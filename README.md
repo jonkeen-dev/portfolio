@@ -1,10 +1,10 @@
 # jonkeen.dev
 
-My personal portfolio site — a place to share shipped projects, C#/.NET coursework, and how I approach engineering.
+My personal portfolio site, a place to share shipped projects, C#/.NET coursework, and how I approach engineering.
 
 ## Design philosophy
 
-Clean, intentional, and approachable — deep teal surfaces in dark mode, high-contrast indigo in light mode, and scannable project briefs you can read in thirty seconds.
+Clean, intentional, and approachable: deep teal surfaces in dark mode, high-contrast indigo in light mode, and scannable project briefs you can read in thirty seconds.
 
 ## Stack
 

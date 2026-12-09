@@ -29,8 +29,7 @@ export const projects: Project[] = [
   {
     slug: "jonkeen-dev",
     title: "jonkeen.dev",
-    tagline:
-      "My personal portfolio built from scratch—fast, accessible, and intentionally styled in deep teal.",
+    tagline: "My personal portfolio built from scratch. Fast, accessible, and styled in deep teal.",
     category: "app",
     status: "live",
     featured: true,
@@ -57,7 +56,7 @@ export const projects: Project[] = [
       },
     ],
     takeaway:
-      "Shipping something lean and genuinely mine taught me far more than chasing perfection—and cutting features that didn't earn their spot made the whole site sharper.",
+      "Shipping something lean and genuinely mine taught me far more than chasing perfection. Cutting features that didn't earn their spot made the whole site sharper.",
     liveUrl: "https://www.jonkeen.dev",
     repoUrl: "https://github.com/jonkeen-dev/portfolio",
     repoVisibility: "public",
@@ -101,7 +100,7 @@ export const projects: Project[] = [
       },
     ],
     takeaway:
-      "Getting a typed Drizzle and Neon Postgres stack live early made iterating fast; picking it back up after current classes—and doing a security pass before opening the repo—is high on my list.",
+      "Getting a typed Drizzle and Neon Postgres stack live early made iterating fast. Picking it back up after current classes (with a security pass before opening the repo) is high on my list.",
     liveUrl: "https://health.jonkeen.dev/",
     repoVisibility: "private",
   },
@@ -109,7 +108,7 @@ export const projects: Project[] = [
     slug: "inventory-management",
     title: "Inventory Management System",
     tagline:
-      "Desktop parts-and-products inventory app built in C# and WinForms—my first project in the .NET ecosystem.",
+      "Desktop parts-and-products inventory app built in C# and WinForms, my first project in the .NET ecosystem.",
     category: "coursework",
     status: "completed",
     featured: true,
@@ -132,7 +131,7 @@ export const projects: Project[] = [
       {
         label: "Requirements Role Reversal",
         detail:
-          "Translated fixed course requirements directly into C# models and validation rules—giving me fresh perspective on why clear acceptance criteria matter.",
+          "Translated fixed course requirements directly into C# models and validation rules, which gave me fresh perspective on why clear acceptance criteria matter.",
       },
     ],
     takeaway:
@@ -166,7 +165,7 @@ export const projects: Project[] = [
       {
         label: "Next in the Queue",
         detail:
-          "Paused honestly rather than rushed out half-finished—slated to resume once current coursework wraps up, with a security review planned before opening the repository.",
+          "Paused honestly rather than rushed out half-finished. Slated to resume once current coursework wraps up, with a security review planned before opening the repository.",
       },
     ],
     takeaway:

@@ -8,7 +8,7 @@ export const TAGLINE =
   "20 years figuring out how operations actually work. Now I write the software.";
 
 export const SITE_DESCRIPTION =
-  "Jon Keen — Software Engineering student at WGU and Enterprise IT Business Analyst building clean, practical web and C#/.NET applications.";
+  "Jon Keen is a Software Engineering student at WGU and Enterprise IT Business Analyst building clean, practical web and C#/.NET applications.";
 
 export const EMAIL = "jon@jonkeen.dev";
 
@@ -22,7 +22,7 @@ export const SOCIAL_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "jonkeen.dev — Jon Keen, Software Engineer",
+  alt: "jonkeen.dev | Jon Keen, Software Engineer",
 } as const;
 
 export function canonical(path: string): string {

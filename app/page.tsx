@@ -17,7 +17,7 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `${AUTHOR_NAME} — Software Engineer` },
+  title: { absolute: `${AUTHOR_NAME} | Software Engineer` },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };
@@ -68,7 +68,7 @@ export default function Home() {
             </p>
             <p className="prose-body mt-5 max-w-2xl">
               I&apos;m a WGU Software Engineering student and Enterprise IT Business Analyst
-              building practical web and C#/.NET apps—with a soft spot for clean interfaces that
+              building practical web and C#/.NET apps, with a soft spot for clean interfaces that
               respect the person using them.
             </p>
           </div>
@@ -168,7 +168,8 @@ export default function Home() {
               Want to talk engineering, roles, or what I&apos;m building?
             </h2>
             <p className="text-foreground-secondary mt-1.5 text-sm">
-              Email is the fastest way to reach me—happy to connect with teams and fellow builders.
+              Email is the fastest way to reach me. Always happy to connect with teams and fellow
+              builders.
             </p>
           </div>
 

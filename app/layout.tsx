@@ -31,8 +31,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${AUTHOR_NAME} — Software Engineer`,
-    template: `%s — ${SITE_NAME}`,
+    default: `${AUTHOR_NAME} | Software Engineer`,
+    template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   metadataBase: new URL(SITE_URL),
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: `${AUTHOR_NAME} — Software Engineer`,
+    title: `${AUTHOR_NAME} | Software Engineer`,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${AUTHOR_NAME} — Software Engineer`,
+    title: `${AUTHOR_NAME} | Software Engineer`,
     description: SITE_DESCRIPTION,
     images: [SOCIAL_IMAGE],
   },

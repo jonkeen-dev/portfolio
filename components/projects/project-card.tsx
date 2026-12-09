@@ -38,7 +38,7 @@ export default function ProjectCard({ project, headingLevel = "h2" }: ProjectCar
 
       <p className="text-foreground-secondary mt-2 text-sm leading-relaxed">{project.tagline}</p>
 
-      <div className="mt-4 flex flex-wrap gap-1.5">
+      <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
         {visibleStack.map((item) => (
           <span key={item} className="tag">
             {item}

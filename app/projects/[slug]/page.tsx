@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     url: `/projects/${project.slug}/opengraph-image`,
     width: 1200,
     height: 630,
-    alt: `${project.title} — ${AUTHOR_NAME}`,
+    alt: `${project.title} | ${AUTHOR_NAME}`,
   };
 
   return {

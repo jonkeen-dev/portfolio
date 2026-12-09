@@ -25,10 +25,10 @@ A separate **Calisthenics Tracker** Next.js application lives under `tracker/` w
 
 Projects are authored as typed objects in `lib/projects.ts`:
 
-- `category`: `"app" | "coursework"` — splits `/projects` into **Applications & Builds** and **C# / .NET Coursework** (the coursework grid switches from 1 column to 2 columns automatically once more than one entry exists).
-- `status`: `"live" | "completed" | "on-hold"` — drives `StatusBadge`.
-- `repoVisibility`: `"public" | "private"` — controls whether a public GitHub link or a `"Private repo"` indicator renders.
-- `featured`: `boolean` — controls selection on the homepage **Selected work** section.
+- `category`: `"app" | "coursework"` splits `/projects` into **Applications & Builds** and **C# / .NET Coursework** (the coursework grid switches from 1 column to 2 columns automatically once more than one entry exists).
+- `status`: `"live" | "completed" | "on-hold"` drives `StatusBadge`.
+- `repoVisibility`: `"public" | "private"` controls whether a public GitHub link or a `"Private repo"` indicator renders.
+- `featured`: `boolean` controls selection on the homepage **Selected work** section.
 - `highlights`: array of `{ label, detail }` cards rendered inside `ProjectBrief`.
 
 ### Catalog Invariants (`lib/projects.test.ts`)

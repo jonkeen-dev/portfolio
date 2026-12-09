@@ -4,7 +4,7 @@ import { AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 
 export const runtime = "nodejs";
 
-export const alt = `${SITE_NAME} — ${AUTHOR_NAME}, Software Engineer`;
+export const alt = `${SITE_NAME} | ${AUTHOR_NAME}, Software Engineer`;
 export const size = {
   width: 1200,
   height: 630,

@@ -6,7 +6,7 @@ import { getProjectsByCategory } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Web applications, experiments, and C#/.NET coursework by Jon Keen—built to be scanned in thirty seconds.",
+    "Web applications, experiments, and C#/.NET coursework by Jon Keen, structured to scan in thirty seconds.",
   alternates: { canonical: "/projects" },
 };
 
@@ -20,7 +20,7 @@ export default function ProjectsPage() {
         <p className="text-accent-bright font-mono text-xs tracking-wider uppercase">Projects</p>
         <h1 className="page-h1 mt-3">Builds &amp; Coursework</h1>
         <p className="prose-body mt-4 max-w-2xl">
-          Live apps, in-progress builds, and C#/.NET coursework—structured as quick engineering
+          Live apps, in-progress builds, and C#/.NET coursework, structured as quick engineering
           briefs so you can get the picture in thirty seconds.
         </p>
       </header>
