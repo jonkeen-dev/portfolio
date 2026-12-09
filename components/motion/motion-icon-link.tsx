@@ -7,14 +7,15 @@ type MotionIconLinkProps = Omit<
   "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart"
 >;
 
-const spring = { stiffness: 400, damping: 20 };
+const spring = { stiffness: 400, damping: 24 };
 
-export default function MotionIconLink(props: MotionIconLinkProps) {
+export default function MotionIconLink({ className, ...props }: MotionIconLinkProps) {
   return (
     <motion.a
-      whileHover={{ scale: 1.5, y: -1 }}
-      whileFocus={{ scale: 1.5, y: -1 }}
+      whileHover={{ scale: 1.12, y: -1 }}
+      whileFocus={{ scale: 1.12, y: -1 }}
       transition={{ type: "spring", ...spring }}
+      className={`focus-visible:ring-accent-bright/60 rounded focus-visible:ring-2 focus-visible:outline-none ${className ?? ""}`}
       {...props}
     />
   );

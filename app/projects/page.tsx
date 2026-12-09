@@ -1,43 +1,71 @@
 import type { Metadata } from "next";
 
-import MotionCardLink from "@/components/motion/motion-card-link";
-import { projects } from "@/lib/projects";
+import ProjectCard from "@/components/projects/project-card";
+import { getProjectsByCategory } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Projects — jonkeen.dev",
-  description: "Case studies and work by Jon Keen.",
+  title: "Projects",
+  description:
+    "Web applications, experiments, and C#/.NET coursework by Jon Keen—built to be scanned in thirty seconds.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
-  return (
-    <section className="mx-auto max-w-6xl px-6 pt-32 pb-16">
-      <h1 className="page-h1">Projects</h1>
-      <p className="prose-body mt-4 max-w-2xl">Case studies and selected work.</p>
+  const apps = getProjectsByCategory("app");
+  const coursework = getProjectsByCategory("coursework");
 
-      {projects.length === 0 ? (
-        <p className="text-foreground-muted mt-12 text-sm">No projects yet. Check back soon.</p>
-      ) : (
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => (
+  return (
+    <div className="mx-auto max-w-4xl px-6 pt-28 pb-20 sm:pt-32">
+      <header>
+        <p className="text-accent-bright font-mono text-xs tracking-wider uppercase">Projects</p>
+        <h1 className="page-h1 mt-3">Builds &amp; Coursework</h1>
+        <p className="prose-body mt-4 max-w-2xl">
+          Live apps, in-progress builds, and C#/.NET coursework—structured as quick engineering
+          briefs so you can get the picture in thirty seconds.
+        </p>
+      </header>
+
+      <section className="mt-14" aria-labelledby="apps-heading">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="apps-heading" className="section-h2">
+            Applications &amp; Builds
+          </h2>
+          <span className="text-foreground-muted font-mono text-xs">{apps.length} projects</span>
+        </div>
+
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+          {apps.map((project) => (
             <li key={project.slug}>
-              <MotionCardLink
-                href={`/projects/${project.slug}`}
-                className="border-border/30 hover:border-border/50 focus-visible:ring-accent/50 block rounded-lg border p-6 transition-colors focus-visible:ring-2 focus-visible:outline-none"
-              >
-                <h2 className="card-title">{project.title}</h2>
-                <p className="text-foreground-secondary mt-2 text-sm">{project.summary}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </MotionCardLink>
+              <ProjectCard project={project} headingLevel="h3" />
             </li>
           ))}
         </ul>
-      )}
-    </section>
+      </section>
+
+      <section className="mt-16" aria-labelledby="coursework-heading">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="coursework-heading" className="section-h2">
+            C# / .NET Coursework
+          </h2>
+          <span className="text-foreground-muted font-mono text-xs">
+            {coursework.length} {coursework.length === 1 ? "project" : "projects"}
+          </span>
+        </div>
+        <p className="text-foreground-secondary mt-2 text-sm">
+          Projects from my Software Engineering degree at WGU, growing as new C# and .NET classes
+          wrap up.
+        </p>
+
+        <ul
+          className={coursework.length === 1 ? "mt-6 grid gap-5" : "mt-6 grid gap-5 sm:grid-cols-2"}
+        >
+          {coursework.map((project) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} headingLevel="h3" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }

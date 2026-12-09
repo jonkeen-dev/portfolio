@@ -10,57 +10,78 @@
 @theme inline {
   --color-background: var(--background);
   --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--foreground);
   --color-foreground-secondary: var(--foreground-secondary);
   --color-foreground-muted: var(--foreground-muted);
   --color-accent: var(--accent);
   --color-accent-bright: var(--accent-bright);
   --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-hover: var(--border-hover);
 
-  --color-status-exploring: var(--status-exploring);
-  --color-status-planned: var(--status-planned);
-  --color-status-in-progress: var(--status-in-progress);
-  --color-status-done: var(--status-done);
+  --color-status-live: var(--status-live);
+  --color-status-completed: var(--status-completed);
+  --color-status-on-hold: var(--status-on-hold);
 
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
 
-/* Light mode */
+/* Light mode — Off-white Indigo */
 :root {
   --background: #f8f7f5;
   --background-secondary: #eeecea;
-  --foreground: #1a1a1a;
+  --surface: #ffffff;
+  --surface-elevated: #f3f1ee;
+  --foreground: #14141f;
   --foreground-secondary: #3d3d4e;
   --foreground-muted: #555564;
   --accent: #4f46e5;
   --accent-bright: #4338ca;
   --border: #1e1e2e;
-  --status-exploring: #b45309;
-  --status-planned: #2563eb;
-  --status-in-progress: #16a34a;
-  --status-done: #6b7280;
+  --border-subtle: rgba(30, 30, 46, 0.12);
+  --border-hover: rgba(79, 70, 229, 0.4);
+  --glow-accent: rgba(79, 70, 229, 0.16);
+  --card-inset-highlight: rgba(255, 255, 255, 0.8);
+  --card-hover-inset: rgba(79, 70, 229, 0.08);
+  --status-live: #0d9488;
+  --status-completed: #2563eb;
+  --status-on-hold: #b45309;
 }
 
-/* Dark mode */
+/* Dark mode — Deep Teal */
 .dark {
   --background: #050d10;
   --background-secondary: #091518;
-  --foreground: #e0f4f8;
-  --foreground-secondary: #7fb8c8;
-  --foreground-muted: #4a7a8a;
+  --surface: #08161b;
+  --surface-elevated: #0c2028;
+  --foreground: #e6f6fa;
+  --foreground-secondary: #8bc3d4;
+  --foreground-muted: #6aa0b2;
   --accent: #0891b2;
   --accent-bright: #22d3ee;
   --border: #0891b2;
-  --status-exploring: #fbbf24;
-  --status-planned: #60a5fa;
-  --status-in-progress: #4ade80;
-  --status-done: #6b7280;
+  --border-subtle: rgba(34, 211, 238, 0.16);
+  --border-hover: rgba(34, 211, 238, 0.48);
+  --glow-accent: rgba(34, 211, 238, 0.24);
+  --card-inset-highlight: rgba(224, 244, 248, 0.06);
+  --card-hover-inset: rgba(34, 211, 238, 0.14);
+  --status-live: #2dd4bf;
+  --status-completed: #38bdf8;
+  --status-on-hold: #fbbf24;
 }
 
 @layer base {
   html {
-    font-size: clamp(118.75%, 112% + 0.25vw, 131.25%);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -69,67 +90,88 @@
   }
 }
 
-/*
-  Typography polish (2026-06-15 batch): light centralization of repeated combos
-  from audit. No new visual sizes/weights; pure alignment + maintainability.
-*/
 @layer components {
-  .page-h1 {
-    @apply text-foreground text-4xl font-medium tracking-tight;
-  }
-  /* Hero variant on home only keeps the responsive + leading for visual intent */
   .page-h1-hero {
-    @apply text-foreground mt-4 text-4xl leading-tight font-medium tracking-tight sm:text-5xl;
+    @apply text-foreground text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl lg:text-6xl;
+  }
+
+  .page-h1 {
+    @apply text-foreground text-3xl font-semibold tracking-tight sm:text-4xl;
   }
 
   .section-h2 {
-    @apply text-foreground text-xl font-medium;
+    @apply text-foreground text-xl font-semibold tracking-tight sm:text-2xl;
   }
 
   .card-title {
-    @apply text-foreground text-lg font-medium;
+    @apply text-foreground text-lg font-semibold tracking-tight;
   }
 
   .prose-body {
-    @apply text-foreground-secondary text-base leading-relaxed;
+    @apply text-foreground-secondary text-base leading-relaxed sm:text-[1.0625rem];
   }
 
-  /* Unified tag style (standardized from card px-2.5 py-0.5 + case) */
   .tag {
-    @apply border-border/30 text-foreground-muted rounded-full border px-2.5 py-0.5 text-xs;
+    @apply border-border-subtle bg-surface-elevated/70 text-foreground-secondary inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-xs;
   }
 
-  /* Header tags (case studies) — same as .tag for polish standardization */
-  .tag-header {
-    @apply border-border/30 text-foreground-muted rounded-full border px-2.5 py-0.5 text-xs;
-  }
-
-  /* For case study back links and similar secondary nav */
   .back-link {
-    @apply text-foreground-muted hover:text-foreground-secondary text-sm transition-colors;
+    @apply text-foreground-muted hover:text-accent-bright focus-visible:ring-accent-bright/60 inline-flex items-center gap-1.5 rounded text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none;
   }
 
-  /* Single soft glow behind the hero text (name + sub-text).
-     No box, no border, no double glow. Positioned and sized to sit behind Jon Keen + the paragraph. */
-  .hero-text {
-    position: relative;
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: inset 0 1px 0 var(--card-inset-highlight);
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+
+  .surface-card:hover,
+  .surface-card:focus-within {
+    border-color: var(--border-hover);
+    box-shadow:
+      inset 0 1px 0 var(--card-hover-inset),
+      0 10px 32px -12px var(--glow-accent);
+  }
+
+  .hero-grid {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--accent-bright) 22%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 80%);
+    pointer-events: none;
   }
 
   .hero-glow {
     position: absolute;
     left: 50%;
-    top: 40%;
-    transform: translate(-50%, -35%);
-    width: 95%;
-    height: 130%;
+    top: 42%;
+    transform: translate(-50%, -40%);
+    width: 100%;
+    height: 135%;
     background: radial-gradient(
       ellipse at 50% 45%,
-      color-mix(in srgb, var(--accent) 30%, transparent) 0%,
-      color-mix(in srgb, var(--accent-bright) 16%, transparent) 45%,
-      transparent 80%
+      color-mix(in srgb, var(--accent) 34%, transparent) 0%,
+      color-mix(in srgb, var(--accent-bright) 18%, transparent) 45%,
+      transparent 78%
     );
-    filter: blur(38px);
+    filter: blur(48px);
     z-index: -1;
     pointer-events: none;
+  }
+
+  .btn-primary {
+    @apply bg-accent-bright text-background focus-visible:ring-accent-bright focus-visible:ring-offset-background inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
+    box-shadow: 0 0 24px -6px var(--glow-accent);
+  }
+
+  .btn-secondary {
+    @apply border-border-subtle bg-surface/80 text-foreground hover:border-border-hover hover:text-accent-bright focus-visible:ring-accent-bright inline-flex items-center justify-center gap-2 rounded-md border px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none;
   }
 }

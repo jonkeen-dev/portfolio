@@ -4,93 +4,159 @@ import { SiGithub } from "@icons-pack/react-simple-icons";
 
 import LinkedInIcon from "@/components/icons/linkedin-icon";
 import MotionIconLink from "@/components/motion/motion-icon-link";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL, SITE_DESCRIPTION } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About — jonkeen.dev",
-  description: "About Jon Keen — software engineering student, former retail operations leader.",
+  title: "About",
+  description: `About Jon Keen — ${SITE_DESCRIPTION}`,
+  alternates: { canonical: "/about" },
 };
+
+const milestones = [
+  "18 years in retail operations—from stock and fresh produce to Produce Manager, Food Service Manager, and Lead Assistant Store Manager",
+  "2 years as an Enterprise IT Business Analyst & Scrum Master bridging business needs, vendor teams, QA, and automated test-plan tooling",
+  "Now building web and desktop software with TypeScript, Next.js, SQL, and C#/.NET while finishing my B.S. in Software Engineering at WGU",
+] as const;
+
+const toolbox = [
+  {
+    group: "Languages",
+    items: ["TypeScript", "C#", "JavaScript", "SQL"],
+  },
+  {
+    group: "Frameworks & UI",
+    items: ["Next.js", "React", ".NET / WinForms", "Tailwind CSS"],
+  },
+  {
+    group: "Data & Delivery",
+    items: ["PostgreSQL / Neon", "Drizzle ORM", "SQLite", "Azure DevOps", "Git & GitHub"],
+  },
+] as const;
 
 export default function AboutPage() {
   return (
-    <section className="mx-auto max-w-3xl px-6 pt-32 pb-16">
-      <h1 className="page-h1">About</h1>
-
-      <div className="mt-12">
-        <h2 className="section-h2">Now</h2>
-        <p className="prose-body mt-3">
-          I&apos;m a father and husband of almost 15 years, a full-time student, and a full-time
-          employee. Outside of work and classes, I&apos;m building this portfolio from scratch to
-          learn by doing. Every page is a decision I made and stood by. The rest of my time goes to
-          family.
+    <div className="mx-auto max-w-4xl px-6 pt-28 pb-20 sm:pt-32">
+      <header>
+        <p className="text-accent-bright font-mono text-xs tracking-wider uppercase">About</p>
+        <h1 className="page-h1 mt-3">Who&apos;s behind jonkeen.dev</h1>
+        <p className="prose-body mt-4 max-w-2xl">
+          Twenty years in retail operations and enterprise IT taught me how systems behave under
+          real pressure. Now I&apos;m building the software directly.
         </p>
-      </div>
+      </header>
 
-      <div className="mt-12">
-        <h2 className="section-h2">Background</h2>
+      <section className="mt-14" aria-labelledby="now-heading">
+        <h2 id="now-heading" className="section-h2">
+          Now
+        </h2>
         <p className="prose-body mt-3">
-          I spent 18 years working in retail operations. I began in stock roles, moved into fresh
-          produce, and became a Produce Manager. After that I joined a year-long Store Manager
-          training program that rotated me through every job in the store. I later ran a large food
-          service operation (kitchen, bakery, cafe, catering) as Food Service Manager. From there I
-          became an Assistant Store Manager and then spent two years as a Business Analyst,
-          connecting business needs with the systems that support them.
+          I&apos;m a husband and dad working full-time as an Enterprise IT Business Analyst and
+          Scrum Master while studying Software Engineering full-time at Western Governors
+          University. Outside of work, school, and family time, I build web apps and C#/.NET
+          projects—sweating the UI details so the end result feels clean, intentional, and worth
+          using.
+        </p>
+      </section>
+
+      <section className="mt-14" aria-labelledby="background-heading">
+        <h2 id="background-heading" className="section-h2">
+          Background
+        </h2>
+        <p className="prose-body mt-3">
+          I spent 18 years in retail operations—starting on the floor, stepping into fresh produce
+          as a Produce Manager, completing a year-long Store Manager training rotation, leading a
+          large food-service operation, and serving as Lead Assistant Store Manager. From there I
+          moved into corporate IT as a Business Analyst, translating business goals into clear
+          requirements, coordinating vendors and QA cycles, and building an Azure DevOps test-plan
+          importer when manual setup slowed the team down.
         </p>
         <p className="prose-body mt-3">
-          The common thread was always the same: I wanted to understand how things actually worked
-          and then make them better. That is what led me to software engineering. I got tired of
-          just explaining what the business needed and decided to build the solutions myself.
+          The through-line has always been curiosity: I want to understand how a system actually
+          works before trying to improve it. Moving into software engineering was the natural next
+          step—going from explaining what teams need to building those tools myself.
         </p>
 
-        {/* Compact journey milestones */}
-        <ul className="prose-body mt-3 list-disc pl-5 text-sm">
-          <li>18 years in retail operations, rising to Produce Manager and Food Service Manager</li>
-          <li>2 years as a Business Analyst linking business goals and technical systems</li>
-          <li>Now building real software (Next.js, React, and SQL-heavy projects)</li>
-        </ul>
-      </div>
+        <ol className="border-border-subtle mt-8 space-y-6 border-l pl-6">
+          {milestones.map((milestone) => (
+            <li key={milestone} className="relative">
+              <span
+                aria-hidden="true"
+                className="bg-accent-bright absolute top-1.5 -left-[1.72rem] h-2.5 w-2.5 rounded-full shadow-[0_0_8px_var(--accent-bright)]"
+              />
+              <p className="text-foreground-secondary text-sm leading-relaxed">{milestone}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <div className="mt-12">
-        <h2 className="section-h2">Currently learning</h2>
-        <p className="prose-body mt-3">
-          Right now I&apos;m focused on JavaScript, TypeScript, and React by building real projects
-          that go beyond what I learn in class. I also want to get much stronger with SQL and
-          databases, and I&apos;m working on a project in that area.
-        </p>
-      </div>
-
-      <div className="mt-12">
-        <h2 className="section-h2">Contact</h2>
-        <p className="prose-body mt-3">
-          Email is the best way to reach me. You can also find me on LinkedIn or GitHub.
-        </p>
-        <div className="mt-4 flex gap-5">
-          <MotionIconLink
-            href="mailto:jon@jonkeen.dev"
-            aria-label="Email"
-            className="text-foreground-muted hover:text-foreground transition-colors"
-          >
-            <Mail size={20} />
-          </MotionIconLink>
-          <MotionIconLink
-            href="https://www.linkedin.com/in/jonkeen85/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-foreground-muted hover:text-foreground transition-colors"
-          >
-            <LinkedInIcon size={20} />
-          </MotionIconLink>
-          <MotionIconLink
-            href="https://github.com/jonkeen-dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-foreground-muted hover:text-foreground transition-colors"
-          >
-            <SiGithub size={20} />
-          </MotionIconLink>
+      <section className="mt-14" aria-labelledby="toolbox-heading">
+        <h2 id="toolbox-heading" className="section-h2">
+          What I work with
+        </h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {toolbox.map(({ group, items }) => (
+            <div key={group} className="surface-card rounded-xl p-5">
+              <h3 className="text-accent-bright font-mono text-xs font-medium tracking-wider uppercase">
+                {group}
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {items.map((item) => (
+                  <span key={item} className="tag">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="mt-14" aria-labelledby="contact-heading">
+        <h2 id="contact-heading" className="section-h2">
+          Get in touch
+        </h2>
+        <p className="prose-body mt-3">
+          Email is the best way to reach me. You can also connect with me on LinkedIn, check out my
+          code on GitHub, or grab my{" "}
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent-bright underline-offset-4 hover:underline"
+          >
+            resume
+          </a>
+          .
+        </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <a href={`mailto:${EMAIL}`} className="btn-primary">
+            <Mail aria-hidden="true" className="h-4 w-4" />
+            {EMAIL}
+          </a>
+
+          <div className="flex items-center gap-4">
+            <MotionIconLink
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-foreground-muted hover:text-accent-bright p-1 transition-colors"
+            >
+              <LinkedInIcon size={20} />
+            </MotionIconLink>
+            <MotionIconLink
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="text-foreground-muted hover:text-accent-bright p-1 transition-colors"
+            >
+              <SiGithub size={20} />
+            </MotionIconLink>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

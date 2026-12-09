@@ -1,8 +1,10 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+import { AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 
-export const alt = "jonkeen.dev — Jon Keen, Software Engineer";
+export const runtime = "nodejs";
+
+export const alt = `${SITE_NAME} — ${AUTHOR_NAME}, Software Engineer`;
 export const size = {
   width: 1200,
   height: 630,
@@ -20,41 +22,40 @@ export default async function OpengraphImage() {
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: "#050d10",
-        color: "#e0f4f8",
+        color: "#e6f6fa",
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       }}
     >
       <div
         style={{
           fontSize: 72,
-          fontWeight: 500,
+          fontWeight: 600,
           letterSpacing: "-0.04em",
-          marginBottom: 12,
+          marginBottom: 14,
         }}
       >
-        jonkeen.dev
+        {SITE_NAME}
       </div>
       <div
         style={{
-          fontSize: 42,
-          fontWeight: 400,
+          fontSize: 40,
+          fontWeight: 500,
           letterSpacing: "-0.02em",
-          color: "#7fb8c8",
-          marginBottom: 8,
+          color: "#8bc3d4",
+          marginBottom: 10,
         }}
       >
-        Jon Keen
+        {AUTHOR_NAME}
       </div>
       <div
         style={{
-          fontSize: 28,
+          fontSize: 26,
           color: "#22d3ee",
-          marginBottom: 32,
+          marginBottom: 34,
         }}
       >
-        Software Engineer
+        Software Engineer · IT Business Analyst
       </div>
-      {/* Cyan accent line */}
       <div
         style={{
           width: 120,
