@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
           marginBottom: 34,
         }}
       >
-        Software Engineer · IT Business Analyst
+        Software Engineer · IT PM &amp; Business Analyst
       </div>
       <div
         style={{

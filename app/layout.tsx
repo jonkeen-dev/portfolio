@@ -72,7 +72,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#person`,
       name: AUTHOR_NAME,
       url: SITE_URL,
-      jobTitle: "Software Engineering Student & Enterprise IT Business Analyst",
+      jobTitle: "Software Engineering Student & IT Project Manager / Business Analyst",
       sameAs: [GITHUB_URL, LINKEDIN_URL],
     },
   ],

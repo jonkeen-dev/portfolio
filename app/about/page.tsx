@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const milestones = [
   "18 years in retail operations, from stock and fresh produce to Produce Manager, Food Service Manager, and Lead Assistant Store Manager",
-  "2 years as an Enterprise IT Business Analyst & Scrum Master bridging business needs, vendor teams, QA, and automated test-plan tooling",
+  "2+ years as an Enterprise IT Project Manager & Business Analyst leading multi-system ERP and warehouse integrations, QA and UAT validation, legacy retirements, cutover readiness, and user adoption",
   "Now building web and desktop software with TypeScript, Next.js, SQL, and C#/.NET while finishing my B.S. in Software Engineering at WGU",
 ] as const;
 
@@ -50,11 +50,10 @@ export default function AboutPage() {
           Now
         </h2>
         <p className="prose-body mt-3">
-          I&apos;m a husband and dad working full-time as an Enterprise IT Business Analyst and
-          Scrum Master while studying Software Engineering full-time at Western Governors
-          University. Outside of work, school, and family time, I build web apps and C#/.NET
-          projects, sweating the UI details so the end result feels clean, intentional, and worth
-          using.
+          I&apos;m a husband and dad working full-time as an IT Project Manager and Business Analyst
+          while studying Software Engineering full-time at Western Governors University. Outside of
+          work, school, and family time, I build web apps and C#/.NET projects, sweating the UI
+          details so the end result feels clean, intentional, and worth using.
         </p>
       </section>
 
@@ -66,9 +65,12 @@ export default function AboutPage() {
           I spent 18 years in retail operations, starting on the floor, stepping into fresh produce
           as a Produce Manager, completing a year-long Store Manager training rotation, leading a
           large food-service operation, and serving as Lead Assistant Store Manager. From there I
-          moved into corporate IT as a Business Analyst, translating business goals into clear
-          requirements, coordinating vendors and QA cycles, and building an Azure DevOps test-plan
-          importer when manual setup slowed the team down.
+          moved into corporate IT as a Project Manager and Business Analyst, leading
+          cross-functional initiatives from requirements and QA validation through cutover planning,
+          training, and post-launch stabilization. That work spans multi-system ERP, warehouse
+          ordering, and vendor-portal integrations, legacy application retirements, and internal
+          tooling like an Azure DevOps test-plan importer built to eliminate repetitive manual
+          setup.
         </p>
         <p className="prose-body mt-3">
           The through-line has always been curiosity: I want to understand how a system actually

@@ -8,7 +8,7 @@ export const TAGLINE =
   "20 years figuring out how operations actually work. Now I write the software.";
 
 export const SITE_DESCRIPTION =
-  "Jon Keen is a Software Engineering student at WGU and Enterprise IT Business Analyst building clean, practical web and C#/.NET applications.";
+  "Jon Keen is a Software Engineering student at WGU and IT Project Manager & Business Analyst building clean, practical web and C#/.NET applications.";
 
 export const EMAIL = "jon@jonkeen.dev";
 

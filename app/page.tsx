@@ -26,17 +26,17 @@ const principles = [
   {
     title: "Understand the why first",
     detail:
-      "Two decades in operations and business analysis taught me to solve the real workflow, not just the surface request.",
+      "Twenty years across retail operations, business analysis, and project delivery taught me to solve the real workflow, not just the surface request.",
   },
   {
     title: "Design with intention",
     detail:
-      "Clean visual hierarchy, accessible contrast, and interfaces that stay out of the user's way.",
+      "Clean visual hierarchy, accessible contrast, and interfaces that make complex operational workflows easy to scan and act on.",
   },
   {
-    title: "Bridge business & code",
+    title: "Own delivery end to end",
     detail:
-      "Comfortable moving between requirements, QA discipline, full-stack TypeScript, and C#/.NET.",
+      "Used to taking systems from requirements, integration testing, and cutover readiness through production launch, now in TypeScript and C#/.NET.",
   },
 ] as const;
 
@@ -56,7 +56,7 @@ export default function Home() {
               aria-hidden="true"
               className="bg-accent-bright h-1.5 w-1.5 rounded-full shadow-[0_0_8px_var(--accent-bright)]"
             />
-            Software Engineering · WGU &amp; Enterprise IT BA
+            Software Engineering · WGU &amp; IT PM / BA
           </div>
 
           <div className="relative mt-6">
@@ -67,9 +67,9 @@ export default function Home() {
               <span className="text-accent-bright">Now I write the software.</span>
             </p>
             <p className="prose-body mt-5 max-w-2xl">
-              I&apos;m a WGU Software Engineering student and Enterprise IT Business Analyst
-              building practical web and C#/.NET apps, with a soft spot for clean interfaces that
-              respect the person using them.
+              I&apos;m a WGU Software Engineering student and IT Project Manager &amp; Business
+              Analyst building practical web and C#/.NET apps, with a soft spot for clean interfaces
+              that respect the person using them.
             </p>
           </div>
 
