@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* dark: prefix fires when .dark is on any ancestor */
 @custom-variant dark (&:where(.dark, .dark *));
